@@ -1,0 +1,11 @@
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Domain\bin\Debug\net10.0\JobPortal.Domain.deps.json
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Domain\bin\Debug\net10.0\JobPortal.Domain.dll
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Domain\bin\Debug\net10.0\JobPortal.Domain.pdb
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Domain\obj\Debug\net10.0\JobPortal.Domain.GeneratedMSBuildEditorConfig.editorconfig
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Domain\obj\Debug\net10.0\JobPortal.Domain.AssemblyInfoInputs.cache
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Domain\obj\Debug\net10.0\JobPortal.Domain.AssemblyInfo.cs
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Domain\obj\Debug\net10.0\JobPortal.Domain.csproj.CoreCompileInputs.cache
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Domain\obj\Debug\net10.0\JobPortal.Domain.dll
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Domain\obj\Debug\net10.0\refint\JobPortal.Domain.dll
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Domain\obj\Debug\net10.0\JobPortal.Domain.pdb
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Domain\obj\Debug\net10.0\ref\JobPortal.Domain.dll

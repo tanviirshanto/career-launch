@@ -1,0 +1,111 @@
+<div class="container mx-auto px-4 py-8">
+    <!-- Page Header -->
+    <div class="mb-8">
+        <div class="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+            <a routerLink="/company/dashboard" class="hover:text-primary">Dashboard</a>
+            <i data-lucide="chevron-right" class="h-4 w-4"></i>
+            <span class="text-foreground">Manage Jobs</span>
+        </div>
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <h1 class="text-3xl font-bold mb-2">Manage Jobs</h1>
+                <p class="text-muted-foreground">View and manage all your job postings</p>
+            </div>
+            <a routerLink="/company/jobs/create" class="btn btn-primary">
+                <i data-lucide="plus" class="h-4 w-4 mr-2"></i>
+                Create New Job
+            </a>
+        </div>
+    </div>
+
+    <!-- Filters and Search -->
+    <div class="card p-4 mb-6">
+        <div class="flex flex-col md:flex-row gap-4">
+            <div class="flex-1">
+                <div class="relative">
+                    <i data-lucide="search"
+                        class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                    <input type="search" placeholder="Search jobs by title, location..." class="input pl-10" />
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <!-- Add filters here if needed -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Jobs Table -->
+    <div class="card overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-muted border-b border-border">
+                    <tr>
+                        <th class="text-left py-4 px-6 text-sm font-medium">Job Title</th>
+                        <th class="text-left py-4 px-6 text-sm font-medium">Status</th>
+                        <th class="text-left py-4 px-6 text-sm font-medium">Applicants</th>
+                        <th class="text-left py-4 px-6 text-sm font-medium">Posted Date</th>
+                        <th class="text-left py-4 px-6 text-sm font-medium">Expires</th>
+                        <th class="text-right py-4 px-6 text-sm font-medium">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                    <tr *ngIf="isLoading()" class="animate-pulse">
+                        <td colspan="6" class="py-4 px-6 text-center text-muted-foreground">Loading jobs...</td>
+                    </tr>
+                    <tr *ngIf="!isLoading() && jobs().length === 0">
+                        <td colspan="6" class="py-8 px-6 text-center text-muted-foreground">
+                            No jobs found. <a routerLink="/company/jobs/create"
+                                class="text-primary hover:underline">Create your first job</a>
+                        </td>
+                    </tr>
+
+                    <tr *ngFor="let job of jobs()" class="hover:bg-accent transition-colors">
+                        <td class="py-4 px-6">
+                            <div>
+                                <a [routerLink]="['/jobs', job.id]" class="font-medium hover:text-primary">
+                                    {{ job.title }}
+                                </a>
+                                <div class="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
+                                    <span class="flex items-center gap-1">
+                                        <i data-lucide="map-pin" class="h-3 w-3"></i>
+                                        {{ job.location }}
+                                    </span>
+                                    <span class="flex items-center gap-1">
+                                        <i data-lucide="briefcase" class="h-3 w-3"></i>
+                                        {{ job.type }}
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-4 px-6">
+                            <!-- <span [class]="getStatusBadgeClass(job.status || 'active')">{{ job.status || 'Active' }}</span> -->
+                            <span class="badge badge-success">Active</span>
+                        </td>
+                        <td class="py-4 px-6">
+                            <div class="flex items-center gap-2">
+                                <span class="font-medium">{{ job.applicantsCount || 0 }}</span>
+                            </div>
+                        </td>
+                        <td class="py-4 px-6 text-sm text-muted-foreground">
+                            {{ job.createdAt | date:'mediumDate' }}
+                        </td>
+                        <td class="py-4 px-6 text-sm text-muted-foreground">
+                            {{ job.experienceLevel }} <!-- Placeholder for expires -->
+                        </td>
+                        <td class="py-4 px-6">
+                            <div class="flex items-center justify-end gap-2">
+                                <a [routerLink]="['/company/jobs/edit', job.id]" class="btn-ghost p-2" title="Edit">
+                                    <i data-lucide="edit" class="h-4 w-4"></i>
+                                </a>
+
+                                <button (click)="deleteJob(job.id)" class="btn-ghost p-2 text-red-600" title="Delete">
+                                    <i data-lucide="trash-2" class="h-4 w-4"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

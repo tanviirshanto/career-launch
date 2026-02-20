@@ -1,0 +1,290 @@
+<main class="container mx-auto px-4 py-8">
+    <div class="max-w-3xl mx-auto">
+        <!-- Page Title -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+                <i data-lucide="building-2" class="h-8 w-8 text-primary"></i>
+            </div>
+            <h1 class="text-4xl font-bold tracking-tight mb-3">Register Your Company</h1>
+            <p class="text-lg text-muted-foreground">Start hiring top talent for your organization</p>
+        </div>
+
+        <!-- Account Type Toggle -->
+        <div class="w-full text-center">
+            <div class="card p-2 mb-8 inline-flex mx-auto w-full max-w-md">
+                <div class="grid grid-cols-2 gap-2 w-full">
+                    <a routerLink="/auth/register" class="btn btn-ghost text-center">
+                        <i data-lucide="user" class="h-4 w-4 mr-2"></i>
+                        Job Seeker
+                    </a>
+                    <button class="btn btn-primary text-center">
+                        <i data-lucide="building-2" class="h-4 w-4 mr-2"></i>
+                        Employer
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Card -->
+        <div class="card p-8 md:p-10">
+            <!-- Error Message -->
+            <div *ngIf="errorMessage" class="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded text-sm">
+                {{ errorMessage }}
+            </div>
+
+            <!-- Registration Form -->
+            <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-6">
+                <!-- Company Information Section -->
+                <div class="space-y-5">
+                    <div class="flex items-center gap-2 pb-2 border-b border-border">
+                        <i data-lucide="building" class="h-5 w-5 text-primary"></i>
+                        <h2 class="text-lg font-semibold">Company Information</h2>
+                    </div>
+
+                    <!-- Company Name -->
+                    <div class="space-y-2">
+                        <label for="companyName" class="label">Company Name <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <i data-lucide="building-2"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                            <input type="text" id="companyName" formControlName="companyName" class="input pl-10"
+                                placeholder="e.g., TechCorp Solutions">
+                        </div>
+                        <div *ngIf="registerForm.get('companyName')?.invalid && registerForm.get('companyName')?.touched"
+                            class="text-xs text-red-500">
+                            Company Name is required.
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="space-y-2">
+                        <label for="email" class="label">Email Address <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <i data-lucide="mail"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                            <input type="email" id="email" formControlName="email" class="input pl-10"
+                                placeholder="john.doe@company.com">
+                        </div>
+                        <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+                            class="text-xs text-red-500">
+                            Valid company email is required.
+                        </div>
+                    </div>
+
+                    <!-- Website & Industry -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="space-y-2">
+                            <label for="website" class="label">Company Website <span
+                                    class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <i data-lucide="globe"
+                                    class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                                <input type="url" id="website" formControlName="website" class="input pl-10"
+                                    placeholder="https://example.com">
+                            </div>
+                            <div *ngIf="registerForm.get('website')?.invalid && registerForm.get('website')?.touched"
+                                class="text-xs text-red-500">
+                                Website is required.
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="industry" class="label">Industry <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <i data-lucide="briefcase"
+                                    class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                                <select id="industry" formControlName="industry" class="input pl-10">
+                                    <option value="">Select industry</option>
+                                    <option value="technology">Technology</option>
+                                    <option value="finance">Finance & Banking</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="education">Education</option>
+                                    <option value="retail">Retail & E-commerce</option>
+                                    <option value="manufacturing">Manufacturing</option>
+                                    <option value="consulting">Consulting</option>
+                                    <option value="marketing">Marketing & Advertising</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div *ngIf="registerForm.get('industry')?.invalid && registerForm.get('industry')?.touched"
+                                class="text-xs text-red-500">
+                                Industry is required.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Size & Founded -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="space-y-2">
+                            <label for="companySize" class="label">Company Size</label>
+                            <div class="relative">
+                                <i data-lucide="users"
+                                    class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                                <select id="companySize" formControlName="companySize" class="input pl-10">
+                                    <option value="">Select company size</option>
+                                    <option value="1-10">1-10 employees</option>
+                                    <option value="11-50">11-50 employees</option>
+                                    <option value="51-200">51-200 employees</option>
+                                    <option value="201-500">201-500 employees</option>
+                                    <option value="501-1000">501-1000 employees</option>
+                                    <option value="1000+">1000+ employees</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="foundedYear" class="label">Founded Year</label>
+                            <div class="relative">
+                                <i data-lucide="calendar"
+                                    class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                                <input type="number" id="foundedYear" formControlName="foundedYear" class="input pl-10"
+                                    placeholder="e.g., 2010">
+                            </div>
+                            <div *ngIf="registerForm.get('foundedYear')?.hasError('min') || registerForm.get('foundedYear')?.hasError('max')"
+                                class="text-xs text-red-500">
+                                Invalid year.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="space-y-2">
+                        <label for="location" class="label">Headquarters Location <span
+                                class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <i data-lucide="map-pin"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                            <input type="text" id="location" formControlName="location" class="input pl-10"
+                                placeholder="City, Country">
+                        </div>
+                        <div *ngIf="registerForm.get('location')?.invalid && registerForm.get('location')?.touched"
+                            class="text-xs text-red-500">
+                            Location is required.
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="space-y-2">
+                        <label for="description" class="label">Company Description <span
+                                class="text-red-500">*</span></label>
+                        <textarea id="description" formControlName="description"
+                            class="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 min-h-[120px]"
+                            placeholder="Tell us about your company, mission, and what makes it a great place to work..."></textarea>
+                        <p class="text-xs text-muted-foreground">Minimum 100 characters.</p>
+                        <div *ngIf="registerForm.get('description')?.invalid && registerForm.get('description')?.touched"
+                            class="text-xs text-red-500">
+                            Description must be at least 100 characters.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security -->
+                <div class="space-y-5">
+                    <div class="flex items-center gap-2 pb-2 border-b border-border">
+                        <i data-lucide="shield" class="h-5 w-5 text-primary"></i>
+                        <h2 class="text-lg font-semibold">Account Security</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="space-y-2">
+                            <label for="password" class="label">Password <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <i data-lucide="lock"
+                                    class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                                <input [type]="showPassword ? 'text' : 'password'" id="password"
+                                    formControlName="password" class="input pl-10 pr-10"
+                                    placeholder="Create a strong password">
+                                <button type="button"
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                                    (click)="togglePassword('password')">
+                                    <i [attr.data-lucide]="showPassword ? 'eye-off' : 'eye'" class="h-4 w-4"></i>
+                                </button>
+                            </div>
+                            <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+                                class="text-xs text-red-500">
+                                Password must be at least 8 characters.
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="confirmPassword" class="label">Confirm Password <span
+                                    class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <i data-lucide="lock"
+                                    class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                                <input [type]="showConfirmPassword ? 'text' : 'password'" id="confirmPassword"
+                                    formControlName="confirmPassword" class="input pl-10 pr-10"
+                                    placeholder="Re-enter your password">
+                                <button type="button"
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                                    (click)="togglePassword('confirm')">
+                                    <i [attr.data-lucide]="showConfirmPassword ? 'eye-off' : 'eye'" class="h-4 w-4"></i>
+                                </button>
+                            </div>
+                            <div *ngIf="registerForm.hasError('passwordMismatch') && registerForm.get('confirmPassword')?.touched"
+                                class="text-xs text-red-500">
+                                Passwords do not match.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terms -->
+                <div class="space-y-3 pt-2">
+                    <div class="flex items-start gap-2">
+                        <input type="checkbox" id="terms" formControlName="terms"
+                            class="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-ring">
+                        <label for="terms" class="text-sm text-muted-foreground">
+                            I agree to the <a href="#" class="text-primary hover:underline">Terms of Service</a> and <a
+                                href="#" class="text-primary hover:underline">Privacy Policy</a>
+                        </label>
+                    </div>
+                    <div *ngIf="registerForm.get('terms')?.invalid && registerForm.get('terms')?.touched"
+                        class="text-xs text-red-500">
+                        You must agree to the terms.
+                    </div>
+
+                    <div class="flex items-start gap-2">
+                        <input type="checkbox" id="verified" formControlName="verified"
+                            class="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-ring">
+                        <label for="verified" class="text-sm text-muted-foreground">
+                            I confirm that I am an authorized representative of this company and have the right to
+                            register on its behalf
+                        </label>
+                    </div>
+                    <div *ngIf="registerForm.get('verified')?.invalid && registerForm.get('verified')?.touched"
+                        class="text-xs text-red-500">
+                        You must confirm your authorization.
+                    </div>
+
+                    <div class="flex items-start gap-2">
+                        <input type="checkbox" id="updates" formControlName="updates"
+                            class="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-ring">
+                        <label for="updates" class="text-sm text-muted-foreground">
+                            Send me product updates, hiring tips, and promotional offers via email
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" [disabled]="registerForm.invalid || isLoading"
+                    class="btn btn-primary w-full text-base h-11 mt-2 disabled:opacity-70 disabled:cursor-not-allowed">
+                    <i *ngIf="!isLoading" data-lucide="building-2" class="h-4 w-4 mr-2"></i>
+                    <span *ngIf="isLoading">Registering Company...</span>
+                    <span *ngIf="!isLoading">Register Company</span>
+                </button>
+            </form>
+
+            <!-- Divider / Sign In -->
+            <div class="relative my-8">
+                <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                    <div class="w-full border-t border-border"></div>
+                </div>
+                <div class="relative flex justify-center text-sm">
+                    <span class="px-4 bg-card text-muted-foreground font-medium">Or continue with</span>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-sm text-muted-foreground">
+                Already have an account?
+                <a routerLink="/auth/login" class="text-primary hover:underline font-medium">Sign in</a>
+            </div>
+        </div>
+    </div>
+</main>

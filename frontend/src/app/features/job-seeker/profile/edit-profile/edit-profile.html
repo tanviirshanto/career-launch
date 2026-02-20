@@ -1,0 +1,136 @@
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    <!-- Page Header -->
+    <div class="mb-8">
+        <div class="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+            <a routerLink="/job-seeker/dashboard" class="hover:text-primary">Dashboard</a>
+            <i data-lucide="chevron-right" class="h-4 w-4"></i>
+            <a routerLink="/job-seeker/profile" class="hover:text-primary">My Profile</a>
+            <i data-lucide="chevron-right" class="h-4 w-4"></i>
+            <span class="text-foreground">Edit Profile</span>
+        </div>
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold mb-2">Edit Profile</h1>
+                <p class="text-muted-foreground">Update your personal information and preferences</p>
+            </div>
+            <button (click)="goBack()" class="btn btn-outline">
+                <i data-lucide="x" class="h-4 w-4 mr-2"></i>
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <div *ngIf="isLoading()" class="space-y-6 animate-pulse">
+        <div class="h-64 bg-muted rounded-lg w-full"></div>
+        <div class="h-64 bg-muted rounded-lg w-full"></div>
+    </div>
+
+    <!-- Edit Form -->
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading()" class="space-y-6 animate-fade-in">
+
+        <div *ngIf="error()" class="p-4 bg-red-100 text-red-700 rounded-lg border border-red-200">
+            {{ error() }}
+        </div>
+
+        <!-- Basic Information -->
+        <div class="card p-6">
+            <h2 class="text-xl font-semibold mb-6">Basic Information</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="name" class="label block mb-2">Name *</label>
+                    <input type="text" id="name" formControlName="name" class="input" placeholder="Enter full name" />
+                    <div *ngIf="profileForm.get('name')?.touched && profileForm.get('name')?.invalid"
+                        class="text-xs text-red-500 mt-1">Name is required</div>
+                </div>
+                <div>
+                    <label for="email" class="label block mb-2">Email Address</label>
+                    <input type="email" id="email" formControlName="email" class="input" />
+                </div>
+                <div>
+                    <label for="phoneNumber" class="label block mb-2">Phone Number *</label>
+                    <input type="tel" id="phoneNumber" formControlName="phoneNumber" class="input"
+                        placeholder="Enter phone number" />
+                    <div *ngIf="profileForm.get('phoneNumber')?.touched && profileForm.get('phoneNumber')?.invalid"
+                        class="text-xs text-red-500 mt-1">Phone number is required</div>
+                </div>
+                <!-- <div>
+                    <label for="title" class="label block mb-2">Professional Title</label>
+                    <input type="text" id="title" formControlName="title" class="input" placeholder="e.g. Full Stack Developer" />
+                </div> -->
+            </div>
+        </div>
+
+        <!-- Location -->
+        <div class="card p-6">
+            <h2 class="text-xl font-semibold mb-6">Location</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="city" class="label block mb-2">City *</label>
+                    <input type="text" id="city" formControlName="city" class="input" placeholder="Enter city" />
+                </div>
+                <div>
+                    <label for="state" class="label block mb-2">State/Province *</label>
+                    <input type="text" id="state" formControlName="state" class="input" placeholder="Enter state" />
+                </div>
+                <div>
+                    <label for="country" class="label block mb-2">Country *</label>
+                    <input type="text" id="country" formControlName="country" class="input"
+                        placeholder="Enter country" />
+                </div>
+                <div>
+                    <label for="zipcode" class="label block mb-2">Zip Code</label>
+                    <input type="text" id="zipcode" formControlName="zipcode" class="input"
+                        placeholder="Enter zip code" />
+                </div>
+            </div>
+        </div>
+
+        <!-- About -->
+        <div class="card p-6">
+            <h2 class="text-xl font-semibold mb-6">About</h2>
+            <div>
+                <label for="bio" class="label block mb-2">Professional Summary</label>
+                <textarea id="bio" formControlName="bio" class="textarea" rows="5"
+                    placeholder="Write a brief summary about yourself..."></textarea>
+            </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="card p-6">
+            <h2 class="text-xl font-semibold mb-6">Skills</h2>
+            <div class="mb-4">
+                <label class="label block mb-2">Add Skills</label>
+                <div class="flex gap-2">
+                    <input type="text" [value]="newSkill()" (input)="updateSkillInput($any($event.target).value)"
+                        (keyup)="onSkillInputKeyup($event)" class="input flex-1"
+                        placeholder="Type a skill and press Enter" />
+                    <button type="button" (click)="addSkill()" class="btn btn-primary">
+                        <i data-lucide="plus" class="h-4 w-4 mr-2"></i>
+                        Add
+                    </button>
+                </div>
+            </div>
+            <div>
+                <label class="label block mb-3">Current Skills</label>
+                <div class="flex flex-wrap gap-2">
+                    <span *ngFor="let skill of profileForm.get('skills')?.value"
+                        class="badge badge-secondary inline-flex items-center gap-1">
+                        {{ skill }}
+                        <button type="button" (click)="removeSkill(skill)" class="hover:text-red-600">
+                            <i data-lucide="x" class="h-3 w-3"></i>
+                        </button>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Buttons -->
+        <div class="flex justify-end gap-4">
+            <button type="button" (click)="goBack()" class="btn btn-outline">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="profileForm.invalid || isSaving()">
+                <span *ngIf="isSaving()">Saving...</span>
+                <span *ngIf="!isSaving()">Save Changes</span>
+            </button>
+        </div>
+    </form>
+</div>

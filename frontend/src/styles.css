@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@source "./**/*.{html,ts}";
+
+@theme {
+    /* Colors: Defined once, Tailwind 4 creates the utilities automatically */
+    --color-border: hsl(214.3 31.8% 91.4%);
+    --color-input: hsl(214.3 31.8% 91.4%);
+    --color-ring: hsl(222.2 84% 4.9%);
+    --color-background: hsl(0 0% 100%);
+    --color-foreground: hsl(222.2 84% 4.9%);
+
+    --color-primary: hsl(222.2 47.4% 11.2%);
+    --color-primary-foreground: hsl(210 40% 98%);
+
+    --color-secondary: hsl(210 40% 96.1%);
+    --color-secondary-foreground: hsl(222.2 47.4% 11.2%);
+
+    --color-muted: hsl(210 40% 96.1%);
+    --color-muted-foreground: hsl(215.4 16.3% 46.9%);
+
+    --color-accent: hsl(210 40% 96.1%);
+    --color-accent-foreground: hsl(222.2 47.4% 11.2%);
+
+    --color-card: hsl(0 0% 100%);
+    --color-card-foreground: hsl(222.2 84% 4.9%);
+}
+
+@layer components {
+
+    /* Buttons */
+    .btn {
+        @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors;
+        @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
+        @apply disabled:pointer-events-none disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2;
+    }
+
+    .btn-secondary {
+        @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2;
+    }
+
+    .btn-outline {
+        @apply border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2;
+    }
+
+    .btn-ghost {
+        @apply hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2;
+    }
+
+    /* Layout Components */
+    .card {
+        @apply rounded-lg border border-border bg-card text-card-foreground shadow-sm;
+    }
+
+    .input {
+        @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm;
+        @apply placeholder:text-muted-foreground;
+        @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
+        @apply disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    /* Badges */
+    .badge {
+        @apply inline-flex items-center rounded-full border border-transparent px-2.5 py-0.5 text-xs font-semibold transition-colors;
+        @apply focus:outline-none focus:ring-2 focus:ring-ring;
+    }
+
+    .badge-default {
+        @apply bg-primary text-primary-foreground hover:bg-primary/80;
+    }
+
+    .badge-secondary {
+        @apply bg-secondary text-secondary-foreground hover:bg-secondary/80;
+    }
+
+    .badge-outline {
+        @apply border-border text-foreground;
+    }
+
+    /* Feedback */
+    .skeleton {
+        @apply animate-pulse bg-muted rounded-md;
+    }
+}
+
+/* Custom Utilities / Plain CSS */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 0.5rem;
+    min-width: 200px;
+    z-index: 50;
+}
+
+.dropdown-content.show {
+    display: block;
+}

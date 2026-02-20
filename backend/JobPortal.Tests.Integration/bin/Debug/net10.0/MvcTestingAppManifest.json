@@ -1,0 +1,6 @@
+{
+  "JobPortal.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "Q:\\Angular\\job-portal\\backend-dotnet\\JobPortal.API",
+  "JobPortal.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "Q:\\Angular\\job-portal\\backend-dotnet\\JobPortal.Application",
+  "JobPortal.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "Q:\\Angular\\job-portal\\backend-dotnet\\JobPortal.Domain",
+  "JobPortal.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "Q:\\Angular\\job-portal\\backend-dotnet\\JobPortal.Infrastructure"
+}

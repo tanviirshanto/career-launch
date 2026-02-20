@@ -1,0 +1,186 @@
+<div class="container mx-auto px-4 py-8">
+    <!-- Page Header -->
+    <div class="mb-8">
+        <div class="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+            <a routerLink="/company/dashboard" class="hover:text-primary">Dashboard</a>
+            <i data-lucide="chevron-right" class="h-4 w-4"></i>
+            <span class="text-foreground">Applicants</span>
+        </div>
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <h1 class="text-3xl font-bold mb-2">Job Applicants</h1>
+                <p class="text-muted-foreground">Review and manage applicants</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <!-- Filters Sidebar -->
+        <aside class="lg:col-span-1">
+            <div class="card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold">Filters</h3>
+                    <button (click)="selectedStatus = ''; selectedJobId = ''; searchQuery = ''; loadApplicants()"
+                        class="text-sm text-primary hover:underline">
+                        Reset
+                    </button>
+                </div>
+
+                <!-- Job Filter -->
+                <div class="mb-6">
+                    <h4 class="text-sm font-medium mb-3">Job Posting</h4>
+                    <select [(ngModel)]="selectedJobId" (change)="onFilterChange()" class="select w-full">
+                        <option value="">All Jobs</option>
+                        <option *ngFor="let job of jobs()" [value]="job.id">{{ job.title }}</option>
+                    </select>
+                </div>
+
+                <!-- Status Filter -->
+                <div class="mb-6">
+                    <h4 class="text-sm font-medium mb-3">Application Status</h4>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="status" [(ngModel)]="selectedStatus" value=""
+                                (change)="onFilterChange()" class="rounded border-input" />
+                            <span class="text-sm">All</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="status" [(ngModel)]="selectedStatus" value="New"
+                                (change)="onFilterChange()" class="rounded border-input" />
+                            <span class="text-sm">New</span>
+                            <!-- <span class="ml-auto text-xs text-muted-foreground">({{ statusCounts()['New'] || 0 }})</span> -->
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="status" [(ngModel)]="selectedStatus" value="Shortlisted"
+                                (change)="onFilterChange()" class="rounded border-input" />
+                            <span class="text-sm">Shortlisted</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="status" [(ngModel)]="selectedStatus" value="Interviewed"
+                                (change)="onFilterChange()" class="rounded border-input" />
+                            <span class="text-sm">Interviewed</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="status" [(ngModel)]="selectedStatus" value="Rejected"
+                                (change)="onFilterChange()" class="rounded border-input" />
+                            <span class="text-sm">Rejected</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="status" [(ngModel)]="selectedStatus" value="Hired"
+                                (change)="onFilterChange()" class="rounded border-input" />
+                            <span class="text-sm">Hired</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="mb-6">
+                    <h4 class="text-sm font-medium mb-3">Search</h4>
+                    <input type="text" [(ngModel)]="searchQuery" (input)="onFilterChange()"
+                        placeholder="Search by name..." class="input w-full" />
+                </div>
+            </div>
+        </aside>
+
+        <!-- Applicants List -->
+        <div class="lg:col-span-3">
+            <div *ngIf="isLoading()" class="space-y-4">
+                <div class="card p-6 animate-pulse h-32"></div>
+                <div class="card p-6 animate-pulse h-32"></div>
+                <div class="card p-6 animate-pulse h-32"></div>
+            </div>
+
+            <div *ngIf="!isLoading() && applicants().length === 0" class="card p-8 text-center text-muted-foreground">
+                No applicants found matching your filters.
+            </div>
+
+            <!-- Applicant Cards -->
+            <div *ngIf="!isLoading()" class="space-y-4">
+                <div *ngFor="let app of applicants()" class="card p-6 hover:shadow-md transition-shadow">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="flex-shrink-0">
+                            <div
+                                class="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xl font-bold">
+                                {{ app.user.name.charAt(0) | uppercase }}
+                            </div>
+                            <!-- <img *ngIf="app.user.profilePictureUrl" [src]="app.user.profilePictureUrl" class="h-16 w-16 rounded-full object-cover"> -->
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-3">
+                                <div>
+                                    <h3 class="text-lg font-semibold mb-1">{{ app.user.name }}</h3>
+                                    <p class="text-sm text-muted-foreground mb-1">Applying for: <span
+                                            class="font-medium text-foreground">{{ app.job.title }}</span></p>
+                                    <div class="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+                                        <span class="flex items-center gap-1">
+                                            <i data-lucide="mail" class="h-3 w-3"></i>
+                                            {{ app.user.email }}
+                                        </span>
+                                        <span class="flex items-center gap-1">
+                                            <i data-lucide="calendar" class="h-3 w-3"></i>
+                                            Applied {{ app.appliedAt | date:'mediumDate' }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <span [class]="getStatusBadgeClass(app.status)">{{ app.status }}</span>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 mb-4" *ngIf="app.user.skills && app.user.skills.length">
+                                <span *ngFor="let skill of app.user.skills.slice(0, 5)" class="badge badge-secondary">{{
+                                    skill }}</span>
+                                <span *ngIf="app.user.skills.length > 5" class="badge badge-outline">+{{
+                                    app.user.skills.length - 5 }}</span>
+                            </div>
+
+                            <div *ngIf="app.coverLetter"
+                                class="mb-4 p-3 bg-muted rounded-md text-sm italic text-muted-foreground border-l-2 border-primary">
+                                "{{ app.coverLetter | slice:0:150 }}{{ app.coverLetter.length > 150 ? '...' : '' }}"
+                            </div>
+
+                            <div class="flex flex-wrap gap-2">
+                                <a *ngIf="app.user.id" [routerLink]="['/job-seeker/profile', app.user.id]"
+                                    class="btn btn-outline text-sm h-9">
+                                    <i data-lucide="eye" class="h-3 w-3 mr-2"></i>
+                                    View Profile
+                                </a>
+                                <a *ngIf="app.resumeUrl || app.user.resumeUrl"
+                                    [href]="app.resumeUrl || app.user.resumeUrl" target="_blank"
+                                    class="btn btn-outline text-sm h-9">
+                                    <i data-lucide="file-text" class="h-3 w-3 mr-2"></i>
+                                    Resume
+                                </a>
+
+                                <ng-container *ngIf="app.status === 'New' || app.status === 'Interviewed'">
+                                    <button (click)="updateStatus(app.id, 'Shortlisted')"
+                                        class="btn btn-primary text-sm h-9">
+                                        <i data-lucide="user-check" class="h-3 w-3 mr-2"></i>
+                                        Shortlist
+                                    </button>
+                                </ng-container>
+
+                                <button (click)="updateStatus(app.id, 'Interviewed')"
+                                    *ngIf="app.status === 'Shortlisted'" class="btn btn-secondary text-sm h-9">
+                                    <i data-lucide="phone" class="h-3 w-3 mr-2"></i>
+                                    Interview
+                                </button>
+
+                                <button (click)="updateStatus(app.id, 'Hired')" *ngIf="app.status === 'Interviewed'"
+                                    class="btn btn-success text-sm h-9 bg-green-600 text-white hover:bg-green-700">
+                                    <i data-lucide="check" class="h-3 w-3 mr-2"></i>
+                                    Hire
+                                </button>
+
+                                <button (click)="updateStatus(app.id, 'Rejected')"
+                                    *ngIf="app.status !== 'Rejected' && app.status !== 'Hired'"
+                                    class="btn btn-outline text-sm h-9 text-red-600 hover:text-red-600 hover:bg-red-50">
+                                    <i data-lucide="x-circle" class="h-3 w-3 mr-2"></i>
+                                    Reject
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

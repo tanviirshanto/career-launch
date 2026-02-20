@@ -1,0 +1,189 @@
+<div class="container mx-auto px-4 py-8">
+    <div *ngIf="isLoading()" class="space-y-6 animate-pulse">
+        <div class="h-8 bg-muted w-1/3 rounded"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="h-32 bg-muted rounded-lg" *ngFor="let i of [1,2,3,4]"></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 h-96 bg-muted rounded-lg"></div>
+            <div class="lg:col-span-1 h-96 bg-muted rounded-lg"></div>
+        </div>
+    </div>
+
+    <div *ngIf="!isLoading()" class="animate-fade-in">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold mb-2">Welcome back, {{ companyName() }}! 👋</h1>
+            <p class="text-muted-foreground">Here's what's happening with your job postings today</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Stat Card 1 -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="h-12 w-12 rounded-lg bg-blue-100 flex items-center justify-center">
+                        <i data-lucide="briefcase" class="h-6 w-6 text-blue-600"></i>
+                    </div>
+                </div>
+                <h3 class="text-2xl font-bold mb-1">{{ stats().activeJobs }}</h3>
+                <p class="text-sm text-muted-foreground">Active Jobs</p>
+            </div>
+
+            <!-- Stat Card 2 -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="h-12 w-12 rounded-lg bg-green-100 flex items-center justify-center">
+                        <i data-lucide="users" class="h-6 w-6 text-green-600"></i>
+                    </div>
+                </div>
+                <h3 class="text-2xl font-bold mb-1">{{ stats().totalApplicants }}</h3>
+                <p class="text-sm text-muted-foreground">Total Applicants</p>
+            </div>
+
+            <!-- Stat Card 3 -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="h-12 w-12 rounded-lg bg-yellow-100 flex items-center justify-center">
+                        <i data-lucide="clock" class="h-6 w-6 text-yellow-600"></i>
+                    </div>
+                </div>
+                <h3 class="text-2xl font-bold mb-1">{{ stats().pendingReviews }}</h3>
+                <p class="text-sm text-muted-foreground">Pending Reviews</p>
+            </div>
+
+            <!-- Stat Card 4 -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="h-12 w-12 rounded-lg bg-purple-100 flex items-center justify-center">
+                        <i data-lucide="star" class="h-6 w-6 text-purple-600"></i>
+                    </div>
+                </div>
+                <h3 class="text-2xl font-bold mb-1">{{ stats().shortLists }}</h3>
+                <p class="text-sm text-muted-foreground">Shortlisted</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Content Column -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Recent Jobs -->
+                <div class="card">
+                    <div class="p-6 border-b border-border">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-xl font-semibold">Recent Job Posts</h2>
+                            <a routerLink="/company/jobs" class="text-sm text-primary hover:underline">View All</a>
+                        </div>
+                    </div>
+                    <div class="divide-y divide-border">
+                        <!-- Empty State -->
+                        <div *ngIf="recentJobs().length === 0" class="p-8 text-center text-muted-foreground">
+                            No jobs posted yet.
+                        </div>
+                        <!-- Job Items -->
+                        <div *ngFor="let job of recentJobs()" class="p-6 hover:bg-accent transition-colors">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex-1">
+                                    <h3 class="font-semibold mb-1">
+                                        <a [routerLink]="['/jobs', job.slug]" class="hover:text-primary">{{ job.title
+                                            }}</a>
+                                    </h3>
+                                    <div class="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+                                        <span class="flex items-center gap-1">
+                                            <i data-lucide="map-pin" class="h-3 w-3"></i>
+                                            {{ job.location }}
+                                        </span>
+                                        <span class="flex items-center gap-1">
+                                            <i data-lucide="briefcase" class="h-3 w-3"></i>
+                                            {{ job.type }}
+                                        </span>
+                                        <span class="flex items-center gap-1">
+                                            <i data-lucide="clock" class="h-3 w-3"></i>
+                                            Posted {{ job.createdAt | date:'mediumDate' }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4 text-sm">
+                                    <span class="text-muted-foreground">
+                                        <span class="font-semibold text-foreground">{{ job.applicants }}</span>
+                                        applicants
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <a [routerLink]="['/jobs', job.slug]" class="btn btn-outline text-xs h-8">
+                                        <i data-lucide="eye" class="h-3 w-3 mr-1"></i>
+                                        View
+                                    </a>
+                                    <a [routerLink]="['/company/jobs/edit', job.id]"
+                                        class="btn btn-outline text-xs h-8">
+                                        <i data-lucide="edit" class="h-3 w-3 mr-1"></i>
+                                        Edit
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Applicants -->
+                <div class="card">
+                    <div class="p-6 border-b border-border">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-xl font-semibold">Recent Applicants</h2>
+                            <a routerLink="/company/applicants" class="text-sm text-primary hover:underline">View
+                                All</a>
+                        </div>
+                    </div>
+                    <div class="divide-y divide-border">
+                        <!-- Empty State -->
+                        <div *ngIf="recentApplicants().length === 0" class="p-8 text-center text-muted-foreground">
+                            No applicants yet.
+                        </div>
+                        <!-- Applicant Items -->
+                        <div *ngFor="let applicant of recentApplicants()" class="p-6 hover:bg-accent transition-colors">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="h-12 w-12 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="user" class="h-6 w-6 text-primary"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-start justify-between mb-2">
+                                        <div>
+                                            <h3 class="font-semibold mb-1">{{ applicant.user.name }}</h3>
+                                            <p class="text-sm text-muted-foreground">
+                                                Applied for <span class="font-medium text-foreground">{{
+                                                    applicant.job.title }}</span>
+                                            </p>
+                                        </div>
+                                        <span class="text-xs text-muted-foreground">{{ applicant.appliedAt |
+                                            date:'shortTime' }}</span>
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                                        <span *ngFor="let skill of applicant.user.skills?.slice(0, 3)"
+                                            class="badge badge-secondary">{{ skill
+                                            }}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <a [routerLink]="['/company/applicants']"
+                                            [queryParams]="{jobId: applicant.job.id}"
+                                            class="btn btn-primary text-xs h-8">
+                                            <i data-lucide="check" class="h-3 w-3 mr-1"></i>
+                                            Review
+                                        </a>
+                                        <a [routerLink]="['/job-seeker/profile', applicant.user.id]"
+                                            class="btn btn-outline text-xs h-8">
+                                            <i data-lucide="eye" class="h-3 w-3 mr-1"></i>
+                                            View Profile
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

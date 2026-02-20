@@ -1,0 +1,181 @@
+<main class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl mx-auto">
+        <!-- Page Title -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+                <i data-lucide="user-plus" class="h-8 w-8 text-primary"></i>
+            </div>
+            <h1 class="text-4xl font-bold tracking-tight mb-3">Create Your Account</h1>
+            <p class="text-lg text-muted-foreground">Join thousands of professionals finding their dream jobs</p>
+        </div>
+
+        <!-- Account Type Toggle -->
+        <div class="w-full text-center">
+            <div class="card p-2 mb-8 inline-flex mx-auto w-full max-w-md">
+                <div class="grid grid-cols-2 gap-2 w-full">
+                    <button class="btn btn-primary text-center">
+                        <i data-lucide="user" class="h-4 w-4 mr-2"></i>
+                        Job Seeker
+                    </button>
+                    <a routerLink="/auth/register-company" class="btn btn-ghost text-center">
+                        <i data-lucide="building-2" class="h-4 w-4 mr-2"></i>
+                        Employer
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Card -->
+        <div class="card p-8 md:p-10">
+            <!-- Error Message -->
+            <div *ngIf="errorMessage" class="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded text-sm">
+                {{ errorMessage }}
+            </div>
+
+            <!-- Registration Form -->
+            <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-5">
+                <!-- Name -->
+                <div class="space-y-2">
+                    <label for="name" class="label">Name <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <i data-lucide="user"
+                            class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                        <input type="text" id="name" formControlName="name" class="input pl-10" placeholder="John Doe">
+                    </div>
+                    <div *ngIf="registerForm.get('name')?.invalid && registerForm.get('name')?.touched"
+                        class="text-xs text-red-500">
+                        Name is required.
+                    </div>
+                </div>
+
+                <!-- Email & Phone Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="space-y-2">
+                        <label for="email" class="label">Email Address <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <i data-lucide="mail"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                            <input type="email" id="email" formControlName="email" class="input pl-10"
+                                placeholder="john.doe@example.com">
+                        </div>
+                        <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+                            class="text-xs text-red-500">
+                            Valid email is required.
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="phone" class="label">Phone Number <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <i data-lucide="phone"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                            <input type="tel" id="phone" formControlName="phone" class="input pl-10"
+                                placeholder="+1 (555) 000-0000">
+                        </div>
+                        <div *ngIf="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched"
+                            class="text-xs text-red-500">
+                            Phone number is required.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="space-y-2">
+                        <label for="experience" class="label">Years of Experience</label>
+                        <div class="relative">
+                            <i data-lucide="calendar"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                            <select id="experience" formControlName="experience" class="input pl-10">
+                                <option value="">Select experience level</option>
+                                <option value="entry">Entry Level (0-2 years)</option>
+                                <option value="mid">Mid Level (3-5 years)</option>
+                                <option value="senior">Senior (6-10 years)</option>
+                                <option value="expert">Expert (10+ years)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Password Fields Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="space-y-2">
+                        <label for="password" class="label">Password <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <i data-lucide="lock"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                            <input [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password"
+                                class="input pl-10 pr-10" placeholder="Create a strong password">
+                            <button type="button"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                                (click)="togglePassword('password')">
+                                <i [attr.data-lucide]="showPassword ? 'eye-off' : 'eye'" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                        <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+                            class="text-xs text-red-500">
+                            Password must be at least 8 characters.
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="confirmPassword" class="label">Confirm Password <span
+                                class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <i data-lucide="lock"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                            <input [type]="showConfirmPassword ? 'text' : 'password'" id="confirmPassword"
+                                formControlName="confirmPassword" class="input pl-10 pr-10"
+                                placeholder="Re-enter your password">
+                            <button type="button"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                                (click)="togglePassword('confirm')">
+                                <i [attr.data-lucide]="showConfirmPassword ? 'eye-off' : 'eye'" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                        <div *ngIf="registerForm.hasError('passwordMismatch') && registerForm.get('confirmPassword')?.touched"
+                            class="text-xs text-red-500">
+                            Passwords do not match.
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-muted-foreground -mt-2">Password must be at least 8 characters with letters and
+                    numbers</p>
+
+                <!-- Terms -->
+                <div class="flex items-start gap-2">
+                    <input type="checkbox" id="terms" formControlName="terms"
+                        class="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-ring">
+                    <label for="terms" class="text-sm text-muted-foreground">
+                        I agree to the <a href="#" class="text-primary hover:underline">Terms of Service</a> and <a
+                            href="#" class="text-primary hover:underline">Privacy Policy</a>
+                    </label>
+                </div>
+                <div *ngIf="registerForm.get('terms')?.invalid && registerForm.get('terms')?.touched"
+                    class="text-xs text-red-500">
+                    You must agree to the terms.
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" [disabled]="registerForm.invalid || isLoading"
+                    class="btn btn-primary w-full text-base h-11 mt-2 disabled:opacity-70 disabled:cursor-not-allowed">
+                    <i *ngIf="!isLoading" data-lucide="user-plus" class="h-4 w-4 mr-2"></i>
+                    <span *ngIf="isLoading">Creating Account...</span>
+                    <span *ngIf="!isLoading">Create Account</span>
+                </button>
+            </form>
+
+            <!-- Divider / Sign In Link -->
+            <div class="relative my-8">
+                <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                    <div class="w-full border-t border-border"></div>
+                </div>
+                <div class="relative flex justify-center text-sm">
+                    <span class="px-4 bg-card text-muted-foreground font-medium">Or continue with</span>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-sm text-muted-foreground">
+                Already have an account?
+                <a routerLink="/auth/login" class="text-primary hover:underline font-medium">Sign in</a>
+            </div>
+        </div>
+    </div>
+</main>

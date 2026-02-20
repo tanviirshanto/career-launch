@@ -1,0 +1,15 @@
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\bin\Debug\net10.0\JobPortal.Application.deps.json
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\bin\Debug\net10.0\JobPortal.Application.dll
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\bin\Debug\net10.0\JobPortal.Application.pdb
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\bin\Debug\net10.0\JobPortal.Domain.dll
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\bin\Debug\net10.0\JobPortal.Domain.pdb
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\obj\Debug\net10.0\JobPortal.Application.csproj.AssemblyReference.cache
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\obj\Debug\net10.0\JobPortal.Application.GeneratedMSBuildEditorConfig.editorconfig
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\obj\Debug\net10.0\JobPortal.Application.AssemblyInfoInputs.cache
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\obj\Debug\net10.0\JobPortal.Application.AssemblyInfo.cs
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\obj\Debug\net10.0\JobPortal.Application.csproj.CoreCompileInputs.cache
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\obj\Debug\net10.0\JobPorta.7D34D0AD.Up2Date
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\obj\Debug\net10.0\JobPortal.Application.dll
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\obj\Debug\net10.0\refint\JobPortal.Application.dll
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\obj\Debug\net10.0\JobPortal.Application.pdb
+Q:\Angular\job-portal\backend-dotnet\JobPortal.Application\obj\Debug\net10.0\ref\JobPortal.Application.dll

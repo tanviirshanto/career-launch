@@ -1,0 +1,148 @@
+<div class="container mx-auto px-4 py-8">
+    <!-- Welcome Section -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold mb-2">Welcome back, {{ authService.currentUser()?.name }}! 👋</h1>
+        <p class="text-muted-foreground">Here's what's happening with your job search today.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Main Content Column -->
+        <div class="lg:col-span-2 space-y-6">
+
+            <!-- Recent Applications -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-semibold">Recent Applications</h2>
+                    <a routerLink="/job-seeker/applications" class="text-sm text-primary hover:underline">View All</a>
+                </div>
+                <div class="space-y-4">
+                    <div *ngFor="let app of recentApplications()" class="border border-border rounded-lg p-4">
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0">
+                                <div class="h-12 w-12 rounded-lg bg-secondary flex items-center justify-center">
+                                    <i data-lucide="building-2" class="h-6 w-6 text-primary"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <div>
+                                        <h3 class="font-semibold mb-1">
+                                            <a [routerLink]="['/jobs', app.job.slug]" class="hover:underline">{{
+                                                app.job.title }}</a>
+                                        </h3>
+                                        <p class="text-sm text-muted-foreground">{{ app.job.company?.name ||
+                                            app.job.companyName }}</p>
+                                    </div>
+                                    <span class="badge" [class.badge-primary]="app.status === 'New'"
+                                        [class.badge-secondary]="app.status === 'Shortlisted'"
+                                        [class.badge-outline]="app.status === 'Rejected'">
+                                        {{ app.status }}
+                                    </span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-3 text-xs text-muted-foreground mb-3">
+                                    <span class="flex items-center gap-1">
+                                        <i data-lucide="map-pin" class="h-3 w-3"></i>
+                                        {{ app.job.location }}
+                                    </span>
+                                    <span>•</span>
+                                    <span class="flex items-center gap-1">
+                                        <i data-lucide="calendar" class="h-3 w-3"></i>
+                                        Applied on {{ app.createdAt | date }}
+                                    </span>
+                                    @if(app.job.salaryMin) {
+                                    <span>•</span>
+                                    <span class="flex items-center gap-1">
+                                        <i data-lucide="dollar-sign" class="h-3 w-3"></i>
+                                        {{ app.job.salaryMin | currency:'USD':'symbol':'1.0-0' }}
+                                    </span>
+                                    }
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <a [routerLink]="['/jobs', app.job.slug]" class="btn btn-outline text-xs h-8">View
+                                        Job</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommended Jobs -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-semibold">Recommended for You</h2>
+                    <a routerLink="/" class="text-sm text-primary hover:underline">Browse All Jobs</a>
+                </div>
+                <div class="space-y-4">
+                    <article *ngFor="let job of recommendedJobs()"
+                        class="border border-border rounded-lg p-4 hover:shadow-md transition-shadow">
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0">
+                                <div class="h-12 w-12 rounded-lg bg-secondary flex items-center justify-center">
+                                    <i data-lucide="briefcase" class="h-6 w-6 text-primary"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <div>
+                                        <h3 class="font-semibold mb-1">
+                                            <a [routerLink]="['/jobs', job.slug]" class="hover:underline">{{ job.title
+                                                }}</a>
+                                        </h3>
+                                        <p class="text-sm text-muted-foreground">{{ job.company.name || job.companyName
+                                            }}</p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="badge badge-secondary">{{ job.type }}</span>
+                                    <span class="badge badge-outline" *ngFor="let t of job.skills">{{ t }}</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3 text-xs text-muted-foreground">
+                                        <span class="flex items-center gap-1">
+                                            <i data-lucide="map-pin" class="h-3 w-3"></i>
+                                            {{ job.location }}
+                                        </span>
+                                        @if(job.salaryMin) {
+                                        <span class="font-semibold text-primary">{{ job.salaryMin |
+                                            currency:'USD':'symbol':'1.0-0' }}</span>
+                                        }
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <a [routerLink]="['/jobs', job.slug]" class="btn btn-outline text-xs h-8">View
+                                            Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Column -->
+        <div class="lg:col-span-1 space-y-6">
+            <!-- Quick Actions -->
+            <div class="card p-6">
+                <h3 class="text-lg font-semibold mb-4">Quick Actions</h3>
+                <div class="space-y-2">
+                    <a routerLink="/job-seeker/profile"
+                        class="flex items-center gap-3 p-3 rounded-md hover:bg-accent transition-colors">
+                        <i data-lucide="user" class="h-5 w-5 text-muted-foreground"></i>
+                        <span class="text-sm font-medium">View Profile</span>
+                    </a>
+                    <a routerLink="/job-seeker/profile/edit"
+                        class="flex items-center gap-3 p-3 rounded-md hover:bg-accent transition-colors">
+                        <i data-lucide="edit" class="h-5 w-5 text-muted-foreground"></i>
+                        <span class="text-sm font-medium">Edit Profile</span>
+                    </a>
+                    <a routerLink="/job-seeker/applications"
+                        class="flex items-center gap-3 p-3 rounded-md hover:bg-accent transition-colors">
+                        <i data-lucide="file-text" class="h-5 w-5 text-muted-foreground"></i>
+                        <span class="text-sm font-medium">My Applications</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

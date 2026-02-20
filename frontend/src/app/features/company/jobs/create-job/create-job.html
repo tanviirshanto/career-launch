@@ -1,0 +1,222 @@
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    <!-- Page Header -->
+    <div class="mb-8">
+        <div class="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+            <a routerLink="/company/dashboard" class="hover:text-primary">Dashboard</a>
+            <i data-lucide="chevron-right" class="h-4 w-4"></i>
+            <span class="text-foreground">{{ isEditMode() ? 'Edit Job' : 'Create Job' }}</span>
+        </div>
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold mb-2">{{ isEditMode() ? 'Edit Job' : 'Post a New Job' }}</h1>
+                <p class="text-muted-foreground">Fill in the details to {{ isEditMode() ? 'update the' : 'create a new'
+                    }} job posting</p>
+            </div>
+            <a routerLink="/company/jobs" class="btn btn-outline">
+                <i data-lucide="x" class="h-4 w-4 mr-2"></i>
+                Cancel
+            </a>
+        </div>
+    </div>
+
+    <!-- Error Message -->
+    <!-- <div *ngIf="error()" class="bg-red-50 text-red-600 p-4 rounded-md mb-6">
+        {{ error() }}
+    </div> -->
+
+    <!-- Create Job Form -->
+    <form [formGroup]="jobForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        <!-- Basic Information -->
+        <div class="card p-6">
+            <h2 class="text-xl font-semibold mb-6">Basic Information</h2>
+            <div class="space-y-6">
+                <div>
+                    <label for="jobTitle" class="label block mb-2">Job Title *</label>
+                    <input type="text" id="jobTitle" formControlName="title" class="input"
+                        placeholder="e.g. Senior Full Stack Developer" />
+                    <div *ngIf="jobForm.get('title')?.touched && jobForm.get('title')?.invalid"
+                        class="text-red-500 text-xs mt-1">Title is required</div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="jobType" class="label block mb-2">Job Type *</label>
+                        <select id="jobType" formControlName="type" class="select">
+                            <option value="">Select job type</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Freelance">Freelance</option>
+                            <option value="Internship">Internship</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="workMode" class="label block mb-2">Work Mode *</label>
+                        <select id="workMode" formControlName="workMode" class="select">
+                            <option value="">Select work mode</option>
+                            <option value="On-site">On-site</option>
+                            <option value="Remote">Remote</option>
+                            <option value="Hybrid">Hybrid</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="category" class="label block mb-2">Category *</label>
+                        <select id="category" formControlName="category" class="select">
+                            <option value="">Select category</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Design">Design</option>
+                            <option value="Product">Product</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Sales">Sales</option>
+                            <option value="HR">Human Resources</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="experience" class="label block mb-2">Experience Level *</label>
+                        <select id="experience" formControlName="experienceLevel" class="select">
+                            <option value="">Select experience level</option>
+                            <option value="Entry Level">Entry Level (0-2 years)</option>
+                            <option value="Mid Level">Mid Level (2-5 years)</option>
+                            <option value="Senior Level">Senior Level (5-10 years)</option>
+                            <option value="Lead">Lead (10+ years)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Location & Salary -->
+        <div class="card p-6">
+            <h2 class="text-xl font-semibold mb-6">Location & Compensation</h2>
+            <div class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label for="city" class="label block mb-2">Location *</label>
+                        <input type="text" id="city" formControlName="location" class="input"
+                            placeholder="e.g. San Francisco" />
+                    </div>
+
+                    <div>
+                        <label for="salaryMin" class="label block mb-2">Minimum Salary ($)</label>
+                        <input type="number" id="salaryMin" formControlName="salaryMin" class="input"
+                            placeholder="e.g. 100000" />
+                    </div>
+
+                    <div>
+                        <label for="salaryMax" class="label block mb-2">Maximum Salary ($)</label>
+                        <input type="number" id="salaryMax" formControlName="salaryMax" class="input"
+                            placeholder="e.g. 150000" />
+                    </div>
+
+                    <!-- <div>
+                        <label for="salaryPeriod" class="label block mb-2">Salary Period</label>
+                        <select id="salaryPeriod" formControlName="salaryPeriod" class="select">
+                            <option value="yearly">Yearly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="hourly">Hourly</option>
+                        </select>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Job Description -->
+        <div class="card p-6">
+            <h2 class="text-xl font-semibold mb-6">Job Description</h2>
+            <div class="space-y-6">
+                <div>
+                    <label for="description" class="label block mb-2">Job Description *</label>
+                    <textarea id="description" formControlName="description" class="textarea" rows="8"
+                        placeholder="Describe the role, responsibilities..."></textarea>
+                    <div *ngIf="jobForm.get('description')?.touched && jobForm.get('description')?.invalid"
+                        class="text-red-500 text-xs mt-1">Description is required</div>
+                </div>
+
+                <div>
+                    <label for="requirements" class="label block mb-2">Requirements & Qualifications</label>
+                    <textarea id="requirements" formControlName="requirements" class="textarea" rows="6"
+                        placeholder="List the required skills, qualifications..."></textarea>
+                </div>
+
+                <div>
+                    <label for="benefits" class="label block mb-2">Benefits & Perks</label>
+                    <textarea id="benefits" formControlName="benefits" class="textarea" rows="5"
+                        placeholder="Describe the benefits..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills & Requirements -->
+        <div class="card p-6">
+            <h2 class="text-xl font-semibold mb-6">Required Skills</h2>
+            <div class="space-y-4">
+                <div>
+                    <label for="skillInput" class="label block mb-2">Add Skills</label>
+                    <div class="flex gap-2">
+                        <input #skillInput type="text" id="skillInput" class="input flex-1"
+                            placeholder="Type a skill and press Add"
+                            (keydown.enter)="$event.preventDefault(); addSkill(skillInput)" />
+                        <button type="button" class="btn btn-primary" (click)="addSkill(skillInput)">
+                            <i data-lucide="plus" class="h-4 w-4 mr-2"></i>
+                            Add
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="label block mb-3">Added Skills</label>
+                    <div class="flex flex-wrap gap-2">
+                        <span *ngFor="let skill of skills" class="badge badge-secondary inline-flex items-center gap-1">
+                            {{ skill }}
+                            <button type="button" class="hover:text-red-600" (click)="removeSkill(skill)">
+                                <i data-lucide="x" class="h-3 w-3"></i>
+                            </button>
+                        </span>
+                        <span *ngIf="skills.length === 0" class="text-sm text-muted-foreground italic">No skills added
+                            yet</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Application Details -->
+        <div class="card p-6">
+            <h2 class="text-xl font-semibold mb-6">Application Settings</h2>
+            <div class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="vacancies" class="label block mb-2">Number of Vacancies</label>
+                        <input type="number" id="vacancies" formControlName="vacancies" class="input"
+                            placeholder="e.g. 1" min="1" />
+                    </div>
+
+                    <div>
+                        <label for="deadline" class="label block mb-2">Application Deadline *</label>
+                        <input type="date" id="deadline" formControlName="deadline" class="input" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="card p-6">
+            <div class="flex flex-col sm:flex-row gap-3">
+                <div class="flex-1"></div>
+                <a routerLink="/company/jobs" class="btn btn-outline">Cancel</a>
+                <button type="submit" class="btn btn-primary" [disabled]="jobForm.invalid || isSubmitting()">
+                    <i *ngIf="!isSubmitting()" data-lucide="send" class="h-4 w-4 mr-2"></i>
+                    <span *ngIf="isSubmitting()">Saving...</span>
+                    <!-- <span *ngIf="!isSubmitting()">{{ isEditMode() ? 'Update Job' : 'Publish Job' }}</span> -->
+                    <span *ngIf="!isSubmitting()">Publish Job</span>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
